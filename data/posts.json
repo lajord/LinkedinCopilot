@@ -1,0 +1,121 @@
+[
+  {
+    "id": "b8e5ca51-b9a8-41f3-8b35-1867b7acae7c",
+    "content": "Lors de mon premier projet SaaS, j’ai fait une erreur qui m’a coûté beaucoup…\n\nJ’ai complètement sous-estimé l’utilisation des mails dans ma stratégie.\n\nEt au moment de vouloir me pencher sur le sujet sérieusement, ça m’a pris un temps fou.\n\nJe pensais que ça allait être simple :\n\nécrire quelques mails, faire deux ou trois automatisations, et passer à autre chose.\n\nMais en réalité, dès que tu veux faire quelque chose d’un minimum propre, ça devient vite laborieux.\n\nPas seulement à cause des emails en eux-mêmes.\n\nMais surtout à cause de la façon dont les outils actuels sont pensés.\n\nTu dois configurer à la main, \ncréer tes workflows, \ngérer tes variables, \nbrancher tes conditions, \ncomprendre la logique de l’outil…\n\nEt in fine tu finis avec zéro visibilité sur ce que tu as fait et à maintenir, ça devient compliqué\n\nUn bon email ne sauvera jamais un mauvais produit.\n\nMais une mauvaise logique email peut clairement te faire perdre de l’activation, de la conversion et du revenu.\n\nC’est le sujet que je creuse en ce moment :\n\nComment transformer les événements d’un SaaS en séquences email utiles, sans y passer 5 jours.\n\nUn outil simple, pensé pour les SaaS builders, et surtout fait pour être utilisé avec l’IA.",
+    "date": "2026-05-04",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 637,
+      "reach": 352,
+      "likes": 8,
+      "comments": 0,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "Premier post donc surement boost par algo ",
+    "createdAt": "2026-05-17T09:47:27.881Z"
+  },
+  {
+    "id": "27cb773a-94a4-4fc4-9cf1-fe4b34e6a9fc",
+    "content": "Les automatisations mail d’un SaaS ne devraient pas être traités comme une tâche marketing secondaire…\n\nParce que le vrai sujet, ce n’est pas “envoyer des mails”. C’est comprendre ce qu’un utilisateur fait avec le produit, et lui envoyer le bon message au bon moment.\n\nUn utilisateur vient de s’inscrire.\nUn autre n’a pas activé une feature clé.\nUn autre ne revient plus après deux jours.\nUn autre a un paiement échoué.\n\nEt derrière chaque événement, il y a une séquence mail utile, une séquence qui aide l’utilisateur à comprendre la valeur.\n\nUn bon mail ne pourra jamais rattraper un mauvais produit cependant si c’est fait correctement, ca aura toujours un impact positif sur le long terme.\n\nIl peut réactiver un utilisateur qui était en train de disparaître, récupérer un paiement échoué, ou apporter de la valeur supplémentaire au bon moment.\n\nEt aujourd’hui, faire ça proprement reste beaucoup trop laborieux alors que l’IA existe… Des conditions, des cron jobs différents, des events dans tous les sens, et quand on souhaite faire de l’A/B test, ça devient encore plus compliqué.\n\nAlors que l’objectif devrait être simple : transformer les événements d’un SaaS en séquences email utiles, sans que ça prenne 5 jours.\n\nC’est exactement le sujet que je creuse en ce moment.",
+    "date": "2026-05-05",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 400,
+      "reach": 180,
+      "likes": 4,
+      "comments": 0,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "Pas la bonne cible mes followers initial ",
+    "createdAt": "2026-05-17T09:49:03.529Z"
+  },
+  {
+    "id": "f08ffcd6-eb3b-4141-a5fa-31d8b7ec0b5d",
+    "content": "Sur mon précédent SaaS, il y a un truc qui m'a frappé... \n\n\n\nLes gens s'inscrivaient mais ne revenaient pas, près de 80% ne revenaient jamais après le jour 1. \n\nAu début je pensais que mon produit n'était pas assez bon. Pas assez de features. J'ai ajouté, ajouté, ajouté. Aucun effet. \n\nUn jour j'ai demandé à des amis de tester et au bout de 30 secondes : \n\n\"Mais comment ça fonctionne en fait ?\" \n\nLe problème n'était pas les features . C'était l'onboarding. Les gens ne voyaient pas la valeur, donc ils partaient. J'ai clarifié l'onboarding, simplifié les features, et rajouté des séquences mail pour apporter de la valeur en continu et booster la rétention. \n\nLe comble : la partie code je l'ai gérée vite. Mais setup 4 mails + 1 automatisation m'a pris autant de temps. Voire plus. Outils trop complexes, plusieurs plateformes en parallèle, aucune visibilité sur ce que je faisais vraiment.\n\nJe n’avais pas besoin d’un outil complexe mais juste d’un outil spécialisé pour les SaaS maker, un truc simple et efficace. \n\nC’est justement ce que je suis entrain de creuser en ce moment",
+    "date": "2026-05-06",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 452,
+      "reach": 188,
+      "likes": 7,
+      "comments": 0,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "Pas la bonne cible ",
+    "createdAt": "2026-05-17T09:49:45.834Z"
+  },
+  {
+    "id": "eae96686-fa60-402c-827f-bf738d16e59c",
+    "content": "Je pensais que l’utilisation des mails dans un SaaS servaient à “relancer les utilisateurs”...\n\n\nEn réalité, ils servent surtout à répondre à leur comportement.\n\nLe vrai rôle des mails dans un SaaS, ce n’est pas de relancer au hasard.\n\nC’est de réagir à ce que l’utilisateur fait ou ne fait pas dans le produit.\n\nExemples :\n\n→ il s’inscrit mais ne crée rien \n→ il démarre un trial mais n’utilise pas la feature clé \n→ il utilise beaucoup le produit mais ne passe pas payant \n→ il visite la page pricing plusieurs fois \n→ il invite son équipe mais n’upgrade pas\n → il devient inactif après quelques jours\n\nDans chaque cas, le message ne devrait pas être le même.\n\nParce que derrière, ce n’est pas juste une histoire de “mails mal envoyés”.\n\nC’est de l’activation perdue.\nDes trials qui auraient pu convertir.\nDes utilisateurs qui partent sans laisser de feedback.\nDe la data que tu ne récupères jamais sur ce qui bloque vraiment.\nEt du revenu laissé sur la table sans forcément t’en rendre compte.\n\nEt pourtant, beaucoup de SaaS early-stage ont seulement un mail de bienvenue, parfois une newsletter, et quelques mail manuels envoyés trop tard.\n\nJe pense que le vrai sujet, ce n’est pas “faire de l’email marketing”, c’est construire un système lifecycle.\n\nUn système où chaque mail part d’un événement précis dans le produit.\n\nUn système où les utilisateurs ne reçoivent pas tous le même message, parce qu’ils n’ont pas tous le même niveau d’engagement.\n\nUn système où le timing dépend du comportement, pas seulement d’une date fixe dans un calendrier.\n\nUn système où chaque mail a un objectif clair : activer, convertir, réactiver, rassurer ou faire passer à l’étape suivante.\n\nParce qu’un SaaS ne devrait pas envoyer des mails juste parce que “J+3” arrive, il devrait envoyer le bon message parce qu’un comportement utilisateur le justifie.\n\nJe creuse ça en ce moment.\n\nQuestion pour les SaaS makers :\naujourd’hui, vos mails sont plutôt déclenchés par le comportement utilisateur, ou envoyés manuellement / à date fixe ?",
+    "date": "2026-05-12",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 170,
+      "reach": 65,
+      "likes": 4,
+      "comments": 0,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "",
+    "createdAt": "2026-05-17T09:50:43.232Z"
+  },
+  {
+    "id": "00de39de-eaa5-4e13-9080-6836d1643540",
+    "content": "Beaucoup de SaaS laissent mourir leurs utilisateurs et tu en fais peut-être partie.\n\n\nPas parce que le produit est forcément mauvais.\n\nMême avec un bon produit, une couche essentielle est souvent négligée : les mails lifecycle.\n\nEt quand cette couche est mal pensée, ça peut créer :\n\n→ des activations ratées  \n→ des trials qui auraient pu convertir  \n→ des feedbacks jamais récupérés  \n→ des signaux produit ignorés  \n→ du revenu laissé sur la table\n\nC’est là que les mails deviennent beaucoup plus qu’une tâche marketing.\n\nIls font partie de la stratégie produit.\n\nParce qu’ils permettent de réagir à ce que l’utilisateur fait ou ne fait pas.\n\nUn utilisateur qui s’inscrit mais ne crée rien, ce n’est pas le même problème qu’un trial qui n’utilise pas la feature clé.\n\nUn utilisateur qui visite plusieurs fois la page pricing, ce n’est pas le même problème qu’un utilisateur actif qui ne passe pas payant.\n\nDans chaque cas, le message ne devrait pas être le même.\n\nEt pourtant, beaucoup de SaaS early-stage fonctionnent encore avec :\n\nun mail de bienvenue,  \nune newsletter,  \nquelques relances manuelles,  \ndes séquences envoyées à J+3 / J+7.\n\nLe problème, ce n’est pas seulement que ces mails soient “moins performants”.\n\nC’est qu’ils ne répondent pas vraiment au comportement utilisateur.\n\nIls ne détectent pas les blocages, ne récupèrent pas les feedbacks, ne donnent pas assez de valeur et ne convertissent pas quand l’intention est là.\n\nUn bon système lifecycle devrait faire le lien entre :\n\n→ les événements produit  \n→ le comportement utilisateur  \n→ le bon message  \n→ le bon timing  \n→ l’objectif business derrière\n\nC’est pour ça que les mails d’un SaaS ne devraient pas être pensés comme une simple tâche marketing à gérer plus tard.\n\nMais comme une vraie couche produit/business.\n\nUne couche qui aide à activer, convertir, réactiver, comprendre et retenir.",
+    "date": "2026-05-13",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 220,
+      "reach": 80,
+      "likes": 4,
+      "comments": 4,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "Touche plus ma cible ",
+    "createdAt": "2026-05-17T09:53:13.414Z"
+  },
+  {
+    "id": "8dbd4fd9-426f-4ec8-a0e1-cc1a688f50bc",
+    "content": "Il m’aura fallu plus de 3 mois pour comprendre pourquoi mes utilisateurs ne revenaient pas...\n\n\nAu début, je pensais que le problème venait du produit.\n\nAlors j’itérais. \nJ’améliorais l’onboarding. \nJe retravaillais certaines features. \nJe corrigeais des détails dans l’expérience.\n\nEt oui, ça a eu un impact.\n\nMais il manquait une pièce essentielle : l’accompagnement.\n\nParce qu’un utilisateur qui s’inscrit sur un SaaS ne devrait pas être laissé seul face à une interface.\n\nIl découvre. \nIl teste. \nIl bloque. \nIl hésite. \nIl ne comprend pas toujours la valeur tout de suite.\n\nEt si personne ne l’aide à passer à l’étape suivante, il disparaît.\n\nC’est là que les mails lifecycle deviennent intéressants.\n\nPas comme de simples relances.\n\nMais comme une manière d’être présent au bon moment.\n\nUn mail quand l’utilisateur s’inscrit mais ne crée rien. \nUn mail quand il démarre un trial sans utiliser la feature clé. \nUn mail quand il visite plusieurs fois la page pricing. \nUn mail quand il utilise le produit mais ne passe pas payant. \nUn mail quand il devient inactif après quelques jours.\n\nDans chaque cas, le besoin n’est pas le même.\n\nDonc le message ne devrait pas être le même non plus.\n\nLe problème, c’est que mettre ça en place proprement est beaucoup plus laborieux que ça ne devrait l’être.\n\nMême avec un profil technique.\n\nEntre les événements produit, \nles conditions, \nles templates, \nles variables, \nles outils externes, \nles tests, \nles cas particuliers,\n\nun truc qui aurait dû être rapide et très impactant peut vite devenir un chantier.\n\nEt au final, beaucoup de SaaS early-stage restent avec :\n\nun mail de bienvenue, \nquelques relances manuelles, \nune newsletter, \net des séquences génériques envoyées à J+3 / J+7.\n\nPas parce que les mails ne sont pas importants.\n\nMais parce que le coût de mise en place est trop élevé par rapport au temps disponible.\n\nC’est ça que je trouve intéressant.\n\nLe vrai sujet, ce n’est pas seulement d’écrire de meilleurs mails.\n\nC’est de transformer ce que l’utilisateur fait dans le produit en accompagnement concret.\n\nAu bon moment. Avec le bon message. Selon le bon comportement.\nJe creuse ce sujet en ce moment.\n\nQuestion pour les SaaS makers :\n\nvous avez déjà essayé de mettre en place des mails vraiment basés sur le comportement utilisateur ?\nSi oui, c’était simple ou beaucoup plus laborieux que prévu ?",
+    "date": "2026-05-14",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 109,
+      "reach": 27,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "",
+    "createdAt": "2026-05-17T09:54:21.744Z"
+  },
+  {
+    "id": "232b4967-0d57-4b18-ac6f-fd7dd68aea5c",
+    "content": "J’ai transformé la stratégie qui m’a permis d’augmenter la conversion de mon précédent SaaS en guide gratuit.\n\nAvec plus de 5 ans d’expérience en développement et 1 an d’expérience en tant qu’ingénieur IA, j’ai condensé les pratiques qui m’ont le plus aidé à comprendre comment améliorer ma conversion en partant du produit.\n\nPas en devinant.\n\nMais en observant les bons signaux utilisateurs.\n\nDans ce guide, tu vas retrouver :\n\n→ Comment savoir ce qui vaut vraiment la peine d’être tracké \n→ Comment structurer ton tracking produit sans te perdre dans 50 métriques inutiles \n→ Comment (réellement) utiliser l’IA pour analyser tes signaux utilisateurs et en tirer un vrai avantage \n→ Comment itérer plus vite pour tester, apprendre et améliorer ton produit\n\nLe but est simple :\n\nT’aider à mieux comprendre ce que font tes utilisateurs, où ils bloquent, et quelles actions peuvent réellement améliorer ta conversion.\n\nTout ça dans un guide simple, concret et totalement gratuit.\n\n1) Commente “GUIDE”\n2) Like ce post 🔥 \n\nJe t’envoie le lien en DM.\n\nPS : repost priorisé.\n\n",
+    "date": "2026-05-15",
+    "format": "text",
+    "category": "LeadMagnet",
+    "stats": {
+      "impressions": 307,
+      "reach": 115,
+      "likes": 0,
+      "comments": 3,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "Le commentaire n'est pas une personne qui souhaite le guide \nle commentaire c'est juste une remarque positive ",
+    "createdAt": "2026-05-17T09:55:25.734Z"
+  }
+]

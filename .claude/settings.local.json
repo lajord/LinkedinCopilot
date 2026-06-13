@@ -2,7 +2,10 @@
   "permissions": {
     "allow": [
       "Bash(dir:*)",
-      "Bash(node:*)"
+      "Bash(node:*)",
+      "Bash(npx tsc *)",
+      "Bash(awk 'NR>=1291 && NR<=2010' node_modules/@anthropic-ai/claude-agent-sdk/sdk.d.ts)",
+      "Bash(npm run *)"
     ]
   }
 }

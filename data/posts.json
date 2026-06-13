@@ -117,5 +117,124 @@
     },
     "notes": "Le commentaire n'est pas une personne qui souhaite le guide \nle commentaire c'est juste une remarque positive ",
     "createdAt": "2026-05-17T09:55:25.734Z"
+  },
+  {
+    "id": "1b16c0f2-98ff-4107-8b21-cdf0bfd3c31c",
+    "content": "Ton SaaS a peut-être déjà des mails automatiques, mais est-ce qu’ils font vraiment le travail ?\n\nLa plupart des SaaS makers que je croise ont souvent la même base :\n\nun mail de bienvenue\nun mail pour rappeler que l’essai gratuit se termine bientôt\nun mail pour pousser une offre.\n\nSur le papier, il y a bien une automatisation. \n\nMais dans les faits, ces emails réagissent rarement à ce que fait vraiment l’utilisateur dans le produit.\n\nIls partent avec le même message pour tout le monde, que l’utilisateur ait déjà compris la valeur du produit ou qu’il ne soit jamais revenu après son premier login.\n\nEt c’est là que pas mal de SaaS perdent des conversions\n\nils pensent avoir mis en place une vraie stratégie mail, alors qu’ils ont surtout programmé quelques messages dans le temps.\n\nUn bon mail automatique ne devrait pas seulement partir à J+1, J+3 ou J+7.\n\nIl devrait aider l’utilisateur à avancer vers la prochaine étape importante dans le produit.\n\nEst-ce qu’il a terminé son onboarding ? \nEst-ce qu’il a utilisé la fonctionnalité clé ? \nEst-ce qu’il est revenu plusieurs fois sans passer payant ? \nEst-ce qu’il est bloqué avant d’avoir compris la vraie valeur du produit ?\n\nLa différence est simple : dans un cas, tu envoies des mails parce que “c’est prévu dans la séquence”.\n\nDans l’autre, tu aides chaque utilisateur à avancer au bon moment, avec le bon message.\n\nEt souvent, ce n’est pas le nombre d’emails qui pose problème. C’est le fait qu’ils ne soient pas reliés au comportement réel de l’utilisateur.\n\nLa vraie question n’est donc pas : “Est-ce que mon SaaS envoie des mails automatiquement ?”\n\nMais plutôt : “Est-ce que mes mails aident vraiment mes utilisateurs à avancer dans le produit ?”",
+    "date": "2026-05-25",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 219,
+      "reach": 82,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "L'angle du post ne doit pas assez fonctionné, le hook n'interesse personne ",
+    "createdAt": "2026-06-13T12:05:10.182Z"
+  },
+  {
+    "id": "47b0f6b9-afc1-4e10-bbce-776bd0c8865f",
+    "content": "J’ai mis en ligne la LP de Sparkly ce matin et ca ma pris 2 mois pour la build..\n\n\nNon je rigole 1h30 ahah.\n\nOn parle souvent de “distribution first”, de ne pas passer 3 semaines sur le branding, la landing, le logo, les couleurs et oui je suis d’accord.\n\nLe piège, c’est de passer 3 semaines à polir une landing que personne ne verra jamais.\n\nMais y’a un aspect qui est important à prendre en compte, l’IA a exacerbé les compétences de chacun, des gens qui ne savaient pas coder se retrouvent à dev des trucs mais nous les développeurs, on est sous stéroïdes maintenant, on fait en 1h30 ce que l’on pouvait faire en plusieurs jours..\n\nPour moi c’est un unfair advantage et il faut l’utiliser.\n\nEt c’est exactement ce que j’ai fait avec Sparkly.\n\nPas une LP parfaite.\nPas un branding définitif.\nJuste une page assez propre pour confronter l’idée au marché.\n\nPS : Sparkly, c’est l’outil que je construis pour aider les SaaS founders à créer des emails déclenchés par les vrais events produit, sans passer des jours dans des workflows compliqués.\n\nSi ça t’intéresse, je laisse la landing ici\nhttps://lnkd.in/duTKBtYQ",
+    "date": "2026-06-02",
+    "format": "text",
+    "category": "Valeur",
+    "stats": {
+      "impressions": 403,
+      "reach": 201,
+      "likes": 11,
+      "comments": 0,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "",
+    "createdAt": "2026-06-13T12:05:54.855Z"
+  },
+  {
+    "id": "cd86a66f-3d04-4179-9f6f-c92d7b0474d9",
+    "content": "Aujourd’hui, il y a de plus en plus de très bons marketeurs sur le marché du SaaS et c’est un problème…\n\n\nDéja de un car nous les devs on se fait arracher mais surtout car les outils aujourd’hui ne sont pas adaptés.\n\nJ’ai pu parler avec beaucoup de SaaS founder ces derniers temps et un probleme revient souvent, j’aimerais pouvoir setup les mails de base dans mon projet, setup des mails a partir d’event produit, mais tout ca c’est compliqué.\n\nResend trop bas niveau, lemlist pas adapter, activecampaign non plus.\n\nEt au final, tu te retrouves à bricoler.\n\nTu veux juste faire des choses simples :\n→ envoyer un mail quand un utilisateur s’inscrit \n→ relancer un trial qui n’a pas activé la feature clé \n→ envoyer un mail quand un user n’est pas revenu depuis 7 jours \n→ pousser un free user qui utilise beaucoup le produit vers le plan payant \n→ prévenir ou relancer selon ce que la personne fait vraiment dans ton SaaS\n\nMais pour faire ça proprement, tu dois vite gérer des events, des conditions, des segments, des templates, des webhooks, des crons, parfois du tracking, parfois plusieurs outils en même temps.\n\nEt c’est là que je trouve le truc bizarre.\n\nOn est en 2026.\n\nUn SaaS founder devrait pouvoir brancher son produit une fois, voir ses events importants, et créer des mails déclenchés par ces events sans devoir reconstruire toute une usine à gaz.\n\nParce qu’en réalité, les mails dans un SaaS ne devraient pas juste être des newsletters ou des séquences fixes.\n\nIls devraient réagir au comportement utilisateur.\n\nCe que la personne a fait. \nCe qu’elle n’a pas fait. \nLà où elle bloque. \nLe moment où elle est proche de convertir. \nLe moment où elle commence à décrocher.\n\nC’est exactement cette problématique que je creuse en ce moment.\n\nSi tu as un SaaS et que tes mails produit sont encore un peu bricolés, envoie-moi “emails” en DM.\n\nJ’aimerais comprendre comment tu gères ça aujourd’hui.",
+    "date": "2026-06-01",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 262,
+      "reach": 144,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "",
+    "createdAt": "2026-06-13T12:08:05.765Z"
+  },
+  {
+    "id": "e368c1cb-8fcb-4138-85d3-ac60c899a727",
+    "content": "J’ai mis 6 mois pour faire mes premiers revenus en SaaS B2C et voici ce que j’ai appris :\n\nAu début, j’étais obsédé par l’idée de sortir un MVP alors j’ai agi ainsi,\n\nJ’ai fait petit, simple et surtout j’ai fait un truc moche.\n\nAlors, j’arrivais à ramener des utilisateurs, j’avais des inscriptions, des gens qui testaient, mais derrière personne n’en voulait vraiment.\n\nJ’avais un trou dans le seau.\n\nOui, les gens venaient, s’inscrivaient, cependant..\n\nils ne revenaient jamais et en grande partie à cause d’un truc :\n\nLe front n’était pas beau.\n\nEt j’ai compris à ce moment que les users ne comprennent que le front et non le back.\n\nMême avec un back optimisé et réellement performant, si le front est moche et compliqué, les gens s’en foutent.\n\nAprès ça, j’ai voulu donc faire autrement :\n\nFaire un produit plus clair, avec une seule feature centrale, un front simple, propre, et une valeur compréhensible rapidement.\n\nMais au lieu de simplement améliorer ce qui bloquait vraiment, je suis parti dans l’autre extrême :\n\nV2, V3, nouvelles features, refontes, nouveaux écrans.\n\nÀ chaque fois, je pensais que la prochaine version allait enfin débloquer le produit.\n\nAlors qu’en réalité, une fois le produit assez bon, le vrai sujet n’était plus de reconstruire encore.\n\nC’était de le distribuer.\n\nC’est exactement la leçon que j’essaie d’appliquer aujourd’hui avec Sparkly.\n\nPS : si tu as un SaaS ou un site internet et que tu veux mieux utiliser tes emails marketing, j’ai mis la landing de Sparkly ici \n→ https://lnkd.in/duTKBtYQ",
+    "date": "2026-06-03",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 366,
+      "reach": 189,
+      "likes": 11,
+      "comments": 1,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "",
+    "createdAt": "2026-06-13T12:08:54.182Z"
+  },
+  {
+    "id": "7d2205b6-f201-458f-9f5f-6ab4e9105519",
+    "content": "Mon SaaS fait de l’argent, les metrics sont bonnes et pourtant j’ai décidé de le vendre.\n\nJe pensais qu’une fois que tu avais un projet qui faisait de l’argent, c’était forcément ta poule aux œufs d’or.\n\nEt qu’il fallait la développer.\n\nEt pourtant.\n\nIl y a un truc dont on parle moins dans l’entrepreneuriat :\n\nl’alignement avec ses projets.\n\nParce qu’à un moment, un projet peut continuer à fonctionner sans pour autant te donner envie de te lever le matin pour travailler dessus.\n\nEt c’est là que le piège commence.\n\nTu te dis que tu n’as pas passé autant de mois à construire pour rien.\n\nQue tu n’as pas investi autant de temps et d’énergie pour arrêter maintenant.\n\nAlors tu continues.\n\nPas forcément parce que tu as encore envie de construire le projet, mais parce que tu as déjà trop investi dedans pour le lâcher.\n\nParfois, savoir lâcher quelque chose qui fonctionne est nécessaire pour pouvoir commencer quelque chose de plus aligné.\n\nC’est pour ça que j’ai décidé de vendre mon précédent SaaS.\n\nParce que je sais que ce n’est plus le projet que j’ai envie de porter aujourd’hui.\n\nPS : si tu as un SaaS ou une Agence et que tu veux mieux utiliser tes emails marketing, j'ai un truc qui pourrait t'intéresser\n→ https://lnkd.in/duTKBtYQ",
+    "date": "2026-06-04",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 541,
+      "reach": 259,
+      "likes": 7,
+      "comments": 0,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "",
+    "createdAt": "2026-06-13T12:09:34.812Z"
+  },
+  {
+    "id": "83976e86-ea3e-4940-9b10-58ebb93f3916",
+    "content": "Le business du SaaS est sûrement une des choses les moins optimales à faire quand tu démarres seul, et pourtant ça fait déjà 8 mois que je fais ça.\n\nLe SaaS, c’est très compliqué, surtout quand tu es solo.\n\nTu dois tout faire : construire le produit, comprendre le marché, parler aux utilisateurs, vendre, créer du contenu, gérer les bugs, améliorer l’expérience, et en plus de ça le cashflow est lent.\n\nUn client, c’est un client.\n\nEt la difficulté pour aller chercher un client à 20€ ou un client à 2000€, c’est souvent la même chose.\n\nEt quand tu n’es pas développeur, construire un SaaS devient tout de suite plus complexe.\n\nLovable c’est très bien pour sortir un MVP.\n\nMais si tu veux construire un produit robuste, différenciant, avec une vraie logique métier et de la tech un peu plus poussée, ça devient beaucoup plus difficile.\n\nC’est aussi pour ça que je reste attiré par le SaaS aujourd’hui.\n\nCe n’est peut-être pas le chemin le plus simple, ni le plus rapide, mais c’est celui qui me fait progresser et qui m’aligne le plus en ce moment.\n\nPeut-être que dans 2 mois ce sera autre chose.\n\nUne agence, de l’infoproduit, ou un autre modèle.\n\nQui sait.\n\nMais au final, tout est une question d’alignement.\n\nPS : si tu as un SaaS et que tu as l’impression de perdre des utilisateurs sans vraiment comprendre pourquoi, ou que tes emails sont encore bricolés à la main, envoie-moi \"Mail\" en DM j’ai peut etre une solution pour toi.",
+    "date": "2026-06-08",
+    "format": "text",
+    "category": "Valeur",
+    "stats": {
+      "impressions": 449,
+      "reach": 251,
+      "likes": 6,
+      "comments": 0,
+      "shares": 1,
+      "clicks": 0
+    },
+    "notes": "",
+    "createdAt": "2026-06-13T12:10:25.709Z"
+  },
+  {
+    "id": "6e2f7954-f3af-4733-b928-b99e96f6178c",
+    "content": "J'ai pas peur de le dire mais Brevo pour les mails marketing sur son SaaS c'est vraiment mauvais.\n\nEt j'ai pas l'impression d’être seul à partager cette réflexion\n\nJ'ai pu parler avec pas mal de SaaS founders, que ce soit des gens tech ou des vibecoders et ce qui est drôle c'est que les avis sont similaires.\n\nLes outils d'emailing ne sont pas adaptés full SaaS, les setups prennent du temps, il y a des bugs et Resend est trop bas level\n\nEt ça j'ai pu le remarquer moi-même durant mes précédents projets\n\nLong à setup, demander à Claude de lire la doc interminable pour nous, setup le back, le cron..\n\nPourtant la stratégie des mails marketing c'est sûrement l'un des trucs les plus puissants.\n\ntu peux adapter tes séquences en fonction des comportements de tes utilisateurs, faire passer de la valeur, créer un lien avec tes users.\n\nPourtant aujourd'hui ça n’a jamais été aussi chiant de faire ça et à l'heure de l'IA, mettre une semaine à setup un truc, c'est plus possible.\n\nLe marché du SaaS évolue mais les outils associés non, c'est pour ça que je travaille sur Sparkly.\n\nUn outil qui te donne les séquences optimisées selon tes objectifs et qui te permet de les implémenter en 5 minutes.\n\nT’as plus besoin de demander à Claude \"Lis la doc pour moi stp\"\n\nTu connectes Sparkly et tu implémentes directement, zéro friction.\n\nSi tu en as marre de ne pas pouvoir exploiter ton SaaS à son plein potentiel et que tu aimerais booster ta conversion et ta rétention, j'ai exactement ce qu'il te faut.\n\n👉https://lnkd.in/duTKBtYQ\n",
+    "date": "2026-06-10",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 478,
+      "reach": 290,
+      "likes": 2,
+      "comments": 7,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "",
+    "createdAt": "2026-06-13T12:11:04.855Z"
   }
 ]

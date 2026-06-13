@@ -43,70 +43,20 @@ export default function StrategyPage() {
     "w-full px-4 py-3 border border-slate-300 rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-y";
 
   return (
-    <div className="max-w-2xl">
-      <div className="mb-8">
-        <h1 className="text-2xl font-bold text-slate-900">{"Stratégie"}</h1>
-        <p className="text-slate-500 mt-1">
-          {"Ton contexte stratégique. Tout ce que tu écris ici est envoyé au Copilot IA comme contexte."}
-        </p>
-      </div>
-
-      <div className="space-y-6">
-        {/* Objectif */}
-        <div className="bg-white rounded-xl border border-slate-200 p-6">
-          <h2 className="text-base font-semibold text-slate-900 mb-1">
-            Mon objectif
-          </h2>
-          <p className="text-xs text-slate-400 mb-3">
-            Ce que tu vises, ton gros projet, ta vision.
+    <div>
+      <div className="flex items-center justify-between mb-6">
+        <div>
+          <h1 className="text-2xl font-bold text-slate-900">{"Context"}</h1>
+          <p className="text-slate-500 mt-1 text-sm">
+            {"Ton contexte. Tout ce que tu écris ici est envoyé à Jarvis comme contexte."}
           </p>
-          <textarea
-            className={`${textareaClass} h-32`}
-            value={strategy.objective}
-            onChange={(e) =>
-              setStrategy({ ...strategy, objective: e.target.value })
-            }
-            placeholder="Ex: Devenir la référence francophone sur le product management en startup. Générer des leads pour mon activité de consulting..."
-          />
         </div>
-
-        {/* Stratégie / Détails */}
-        <div className="bg-white rounded-xl border border-slate-200 p-6">
-          <h2 className="text-base font-semibold text-slate-900 mb-1">
-            {"Stratégie & détails"}
-          </h2>
-          <p className="text-xs text-slate-400 mb-3">
-            {"Ce que tu veux mettre en place : sujets, formats, fréquence, ton, approche."}
-          </p>
-          <textarea
-            className={`${textareaClass} h-40`}
-            value={strategy.strategy}
-            onChange={(e) =>
-              setStrategy({ ...strategy, strategy: e.target.value })
-            }
-            placeholder="Ex: Publier 3x/semaine. Alterner entre posts storytelling et posts éducatifs. Thèmes principaux : leadership, product discovery, croissance. Ton direct et authentique..."
-          />
-        </div>
-
-        {/* ICP */}
-        <div className="bg-white rounded-xl border border-slate-200 p-6">
-          <h2 className="text-base font-semibold text-slate-900 mb-1">
-            ICP (Ideal Customer Profile)
-          </h2>
-          <p className="text-xs text-slate-400 mb-3">
-            {"À qui tu t'adresses. Qui est ton client / lecteur idéal."}
-          </p>
-          <textarea
-            className={`${textareaClass} h-32`}
-            value={strategy.icp}
-            onChange={(e) =>
-              setStrategy({ ...strategy, icp: e.target.value })
-            }
-            placeholder="Ex: CTOs et VP Engineering de startups SaaS B2B (10-200 personnes). Ils cherchent à structurer leurs process produit et recruter les bons profils..."
-          />
-        </div>
-
         <div className="flex items-center gap-3">
+          {saved && (
+            <span className="text-sm text-green-600">
+              {"Sauvegardé !"}
+            </span>
+          )}
           <button
             onClick={handleSave}
             disabled={saving}
@@ -114,12 +64,24 @@ export default function StrategyPage() {
           >
             {saving ? "Enregistrement..." : "Sauvegarder"}
           </button>
-          {saved && (
-            <span className="text-sm text-green-600">
-              {"Sauvegardé !"}
-            </span>
-          )}
         </div>
+      </div>
+
+      <div className="bg-white rounded-xl border border-slate-200 p-5 flex flex-col">
+        <h2 className="text-sm font-semibold text-slate-900 mb-0.5">
+          {"Hypothèse & ICP"}
+        </h2>
+        <p className="text-xs text-slate-400 mb-3">
+          {"Ton hypothèse de départ et ton client idéal."}
+        </p>
+        <textarea
+          className={`${textareaClass} flex-1 min-h-[320px]`}
+          value={strategy.context}
+          onChange={(e) =>
+            setStrategy({ ...strategy, context: e.target.value })
+          }
+          placeholder="Ex: Les SaaS founders perdent des utilisateurs car leur lifecycle email n'est pas setup. Mon ICP : founders SaaS techniques, produit déjà lancé..."
+        />
       </div>
     </div>
   );

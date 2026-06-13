@@ -3,8 +3,8 @@ import "./globals.css";
 import Sidebar from "@/components/Sidebar";
 
 export const metadata: Metadata = {
-  title: "LinkedIn Copilot",
-  description: "Ton copilote LinkedIn personnel",
+  title: "LinkedIn Outil",
+  description: "Ton outil LinkedIn personnel",
 };
 
 export default function RootLayout({

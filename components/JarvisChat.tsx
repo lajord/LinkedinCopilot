@@ -1,7 +1,13 @@
 "use client";
 
-import { useState, useRef, useEffect, memo } from "react";
-import { CopilotMessage, ConversationSummary, Skill, ToolCall } from "@/lib/types";
+import { useState, useRef, useEffect, useCallback, memo } from "react";
+import {
+  AiProvider,
+  CopilotMessage,
+  ConversationSummary,
+  Skill,
+  ToolCall,
+} from '@/lib/types';
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 
@@ -11,17 +17,30 @@ interface ModelOption {
 }
 
 interface ProviderOption {
-  id: string;
+  id: AiProvider;
   label: string;
 }
 
+type ModelsByProvider = Partial<Record<AiProvider, ModelOption[]>>;
+const EMPTY_MODELS: ModelOption[] = [];
+
 function toolLabel(call: ToolCall): string {
+  if (call.name === 'list_documents') return 'Documents disponibles consultés';
+  if (call.name === 'read_document') {
+    const title =
+      typeof call.input?.query === 'string' ? call.input.query : 'document';
+    return `Document lu — ${title}`;
+  }
+  if (call.name === 'get_documents') return 'Documents de contexte consultés';
+  if (call.name === 'get_voice_profile') return 'Profil de voix consulté';
   if (call.name === "get_context") return "Contexte consulté (Hypothèse & ICP)";
   if (call.name === "get_posts") {
     const sort = call.input?.sort === "top" ? "top posts" : "posts récents";
     const limit =
       typeof call.input?.limit === "number" ? ` (${call.input.limit})` : "";
-    return `Historique analysé — ${sort}${limit}`;
+    const query =
+      typeof call.input?.query === 'string' ? ` — ${call.input.query}` : '';
+    return `Historique analysé — ${sort}${limit}${query}`;
   }
   return call.name;
 }
@@ -164,10 +183,12 @@ export default function JarvisChat() {
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [models, setModels] = useState<ModelOption[]>([]);
+  const [modelsByProvider, setModelsByProvider] =
+    useState<ModelsByProvider>({});
   const [selectedModel, setSelectedModel] = useState("");
   const [providers, setProviders] = useState<ProviderOption[]>([]);
-  const [selectedProvider, setSelectedProvider] = useState("api");
+  const [selectedProvider, setSelectedProvider] =
+    useState<AiProvider>('codex');
   const [conversations, setConversations] = useState<ConversationSummary[]>([]);
   const [activeConvId, setActiveConvId] = useState<string | null>(null);
   const [skills, setSkills] = useState<Skill[]>([]);
@@ -175,13 +196,19 @@ export default function JarvisChat() {
   const messagesEndRef = useRef<HTMLDivElement>(null);
   const abortRef = useRef<AbortController | null>(null);
 
-  function loadIndex() {
+  const loadIndex = useCallback(() => {
     fetch("/api/jarvis")
       .then((r) => r.json())
       .then((data) => {
-        if (data.models && data.models.length > 0) {
-          setModels(data.models);
-          if (!selectedModel) setSelectedModel(data.models[0].id);
+        if (data.modelsByProvider) {
+          setModelsByProvider(data.modelsByProvider);
+          const providerModels =
+            data.modelsByProvider[selectedProvider] || EMPTY_MODELS;
+          setSelectedModel((current) =>
+            providerModels.some((model: ModelOption) => model.id === current)
+              ? current
+              : providerModels[0]?.id || ''
+          );
         }
         if (data.providers && data.providers.length > 0) {
           setProviders(data.providers);
@@ -195,16 +222,17 @@ export default function JarvisChat() {
       .then((data) => {
         if (Array.isArray(data)) setSkills(data);
       });
-  }
+  }, [selectedProvider]);
 
   useEffect(() => {
     loadIndex();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [loadIndex]);
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
   }, [messages]);
+
+  const models = modelsByProvider[selectedProvider] || EMPTY_MODELS;
 
   async function loadConversation(id: string) {
     setActiveConvId(id);
@@ -214,8 +242,15 @@ export default function JarvisChat() {
       if (res.ok) {
         const conv = await res.json();
         setMessages(conv.messages || []);
-        setSelectedModel(conv.model || selectedModel);
-        if (conv.provider) setSelectedProvider(conv.provider);
+        const conversationProvider: AiProvider = conv.provider || 'api';
+        const providerModels =
+          modelsByProvider[conversationProvider] || EMPTY_MODELS;
+        setSelectedProvider(conversationProvider);
+        setSelectedModel(
+          providerModels.some((model) => model.id === conv.model)
+            ? conv.model
+            : providerModels[0]?.id || ''
+        );
       } else {
         setError("Impossible de charger la conversation");
       }
@@ -271,7 +306,10 @@ export default function JarvisChat() {
     try {
       const res = await fetch("/api/jarvis", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          Accept: 'text/event-stream',
+        },
         body: JSON.stringify({
           messages: newMessages,
           model: selectedModel,
@@ -282,35 +320,87 @@ export default function JarvisChat() {
         signal: controller.signal,
       });
 
-      const data = await res.json();
-
       if (!res.ok) {
+        const data = await res.json();
         setError(data.error || "Erreur serveur");
         setLoading(false);
         return;
       }
 
+      if (!res.body) {
+        throw new Error('Le serveur n’a pas ouvert le flux de réponse.');
+      }
+
+      const reader = res.body.getReader();
+      const decoder = new TextDecoder();
+      let buffer = '';
+      let streamedReply = '';
+      let streamedToolCalls: ToolCall[] = [];
+
+      setMessages([
+        ...newMessages,
+        { role: 'assistant', content: '' },
+      ]);
+
+      while (true) {
+        const { done, value } = await reader.read();
+        buffer += decoder.decode(value, { stream: !done });
+        const blocks = buffer.split('\n\n');
+        buffer = blocks.pop() || '';
+
+        for (const block of blocks) {
+          const dataLine = block
+            .split('\n')
+            .find((line) => line.startsWith('data:'));
+          if (!dataLine) continue;
+
+          const event = JSON.parse(dataLine.slice(5).trim()) as {
+            type: 'delta' | 'done' | 'error';
+            text?: string;
+            error?: string;
+            conversationId?: string;
+            toolCalls?: ToolCall[];
+          };
+
+          if (event.type === 'delta' && event.text) {
+            streamedReply += event.text;
+            setMessages([
+              ...newMessages,
+              { role: 'assistant', content: streamedReply },
+            ]);
+          } else if (event.type === 'done') {
+            streamedToolCalls = event.toolCalls || [];
+            if (event.conversationId) {
+              setActiveConvId(event.conversationId);
+            }
+          } else if (event.type === 'error') {
+            throw new Error(event.error || 'Erreur pendant la génération.');
+          }
+        }
+
+        if (done) break;
+      }
+
       setMessages([
         ...newMessages,
         {
-          role: "assistant",
-          content: data.reply,
-          ...(data.toolCalls && data.toolCalls.length > 0
-            ? { toolCalls: data.toolCalls }
+          role: 'assistant',
+          content: streamedReply,
+          ...(streamedToolCalls.length > 0
+            ? { toolCalls: streamedToolCalls }
             : {}),
         },
       ]);
-
-      if (data.conversationId) {
-        setActiveConvId(data.conversationId);
-      }
-
       loadIndex();
     } catch (err) {
       if (err instanceof DOMException && err.name === "AbortError") {
         setMessages(newMessages);
       } else {
-        setError("Impossible de contacter le serveur");
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Impossible de contacter le serveur"
+        );
       }
     }
 
@@ -333,9 +423,9 @@ export default function JarvisChat() {
   ];
 
   return (
-    <div className="flex h-[calc(100vh-6rem)] gap-0">
+    <div className="flex h-full gap-0 overflow-hidden bg-[#181817]">
       {/* Sidebar conversations */}
-      <div className="w-64 flex-shrink-0 bg-slate-50 border-r border-slate-200 flex flex-col rounded-l-xl overflow-hidden">
+      <div className="w-64 flex-shrink-0 bg-[#20201f] border-r border-[#333330] flex flex-col overflow-hidden">
         <div className="p-3 border-b border-slate-200">
           <button
             onClick={handleNewConversation}
@@ -390,7 +480,7 @@ export default function JarvisChat() {
       {/* Chat area */}
       <div className="flex-1 flex flex-col min-w-0">
         {/* Toolbar */}
-        <div className="flex items-center justify-between px-4 py-2 border-b border-slate-200 bg-white">
+        <div className="flex items-center justify-between px-5 py-3 border-b border-[#333330] bg-[#181817]">
           <div className="flex items-center gap-2">
             <div className="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center">
               <span className="text-white text-[10px] font-bold">J</span>
@@ -402,7 +492,13 @@ export default function JarvisChat() {
               <select
                 className="px-3 py-1.5 border border-slate-300 rounded-lg text-sm bg-white"
                 value={selectedProvider}
-                onChange={(e) => setSelectedProvider(e.target.value)}
+                onChange={(e) => {
+                  const provider = e.target.value as AiProvider;
+                  const providerModels =
+                    modelsByProvider[provider] || EMPTY_MODELS;
+                  setSelectedProvider(provider);
+                  setSelectedModel(providerModels[0]?.id || '');
+                }}
                 title="Backend utilise pour repondre"
               >
                 {providers.map((p) => (
@@ -441,7 +537,7 @@ export default function JarvisChat() {
         </div>
 
         {/* Messages */}
-        <div className="flex-1 overflow-y-auto space-y-4 p-4">
+        <div className="flex-1 overflow-y-auto space-y-5 p-5 bg-[#181817]">
           {messages.length === 0 && (
             <div className="text-center py-12">
               <h2 className="text-lg font-semibold text-slate-700 mb-2">
@@ -473,7 +569,7 @@ export default function JarvisChat() {
                 </div>
               </div>
             ) : (
-              <div key={i} className="max-w-3xl mx-auto w-full">
+              <div key={i} className="w-full">
                 <div className="flex items-center gap-2 mb-2">
                   <div className="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center flex-shrink-0">
                     <span className="text-white text-[10px] font-bold">J</span>
@@ -489,7 +585,7 @@ export default function JarvisChat() {
           )}
 
           {loading && (
-            <div className="max-w-3xl mx-auto w-full">
+            <div className="w-full">
               <div className="flex items-center gap-2 mb-2">
                 <div className="w-6 h-6 rounded-full bg-slate-800 flex items-center justify-center flex-shrink-0">
                   <span className="text-white text-[10px] font-bold">J</span>
@@ -518,10 +614,10 @@ export default function JarvisChat() {
         </div>
 
         {/* Input */}
-        <div className="border-t border-slate-200 bg-white p-4">
-          <form onSubmit={handleSend} className="flex gap-3 max-w-3xl mx-auto items-end">
+        <div className="border-t border-[#333330] bg-[#181817] p-4">
+          <form onSubmit={handleSend} className="flex w-full gap-3 items-end">
             <textarea
-              className="flex-1 px-4 py-3 border border-slate-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none min-h-[44px] max-h-[160px]"
+              className="flex-1 px-4 py-3 border border-[#3a3a37] bg-[#20201f] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-blue-500/30 focus:border-blue-500 resize-none min-h-[46px] max-h-[160px]"
               value={input}
               onChange={(e) => setInput(e.target.value)}
               onKeyDown={handleKeyDown}

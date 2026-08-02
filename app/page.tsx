@@ -50,22 +50,22 @@ export default function Dashboard() {
     {
       label: "Impressions",
       value: totalImpressions.toLocaleString(),
-      color: "bg-green-500",
+      color: "bg-blue-400",
     },
-    { label: "Likes", value: totalLikes.toLocaleString(), color: "bg-pink-500" },
+    { label: "Likes", value: totalLikes.toLocaleString(), color: "bg-blue-500" },
     {
       label: "Taux engagement",
       value: `${avgEngagement}%`,
-      color: "bg-purple-500",
+      color: "bg-blue-600",
     },
   ];
 
   return (
-    <div>
+    <div className="max-w-7xl mx-auto">
       <div className="mb-8">
-        <h1 className="text-2xl font-bold text-slate-900">Dashboard</h1>
+        <h1 className="text-2xl font-semibold tracking-tight text-slate-900">Aperçu</h1>
         <p className="text-slate-500 mt-1">
-          {"Vue d'ensemble de ta performance LinkedIn"}
+          {"L’essentiel de tes performances éditoriales"}
         </p>
       </div>
 

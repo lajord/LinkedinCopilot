@@ -1,6 +1,16 @@
 import fs from "fs";
 import path from "path";
-import { Post, Strategy, Conversation, ConversationSummary, Skill } from "./types";
+import {
+  Post,
+  Strategy,
+  Conversation,
+  ConversationSummary,
+  Skill,
+  ContextDocument,
+  VoiceProfile,
+  JarvisSystemPrompt,
+} from './types';
+import { DEFAULT_JARVIS_SYSTEM_PROMPT } from './default-jarvis-prompt';
 
 const DATA_DIR = path.join(process.cwd(), "data");
 
@@ -74,8 +84,137 @@ export function saveStrategy(strategy: Strategy): Strategy {
   return strategy;
 }
 
+// Context documents
+export function getContextDocuments(): ContextDocument[] {
+  ensureDataDir();
+  const filePath = path.join(DATA_DIR, 'documents.json');
+  if (!fs.existsSync(filePath)) {
+    fs.writeFileSync(filePath, '[]');
+    return [];
+  }
+  const data = fs.readFileSync(filePath, 'utf-8');
+  return JSON.parse(data);
+}
+
+function saveContextDocuments(documents: ContextDocument[]): void {
+  ensureDataDir();
+  const filePath = path.join(DATA_DIR, 'documents.json');
+  fs.writeFileSync(filePath, JSON.stringify(documents, null, 2));
+}
+
+export function addContextDocument(document: ContextDocument): ContextDocument {
+  const documents = getContextDocuments();
+  documents.unshift(document);
+  saveContextDocuments(documents);
+  return document;
+}
+
+export function updateContextDocument(
+  id: string,
+  updates: Pick<ContextDocument, 'title' | 'content' | 'enabled' | 'updatedAt'>
+): ContextDocument | null {
+  const documents = getContextDocuments();
+  const index = documents.findIndex((document) => document.id === id);
+  if (index === -1) return null;
+  documents[index] = { ...documents[index], ...updates };
+  saveContextDocuments(documents);
+  return documents[index];
+}
+
+export function deleteContextDocument(id: string): boolean {
+  const documents = getContextDocuments();
+  const filtered = documents.filter((document) => document.id !== id);
+  if (filtered.length === documents.length) return false;
+  saveContextDocuments(filtered);
+  return true;
+}
+
+// Voice profile
+export function createDefaultVoiceProfile(): VoiceProfile {
+  return {
+    enabled: true,
+    summary: '',
+    tone: '',
+    rhythm: '',
+    vocabulary: '',
+    hooks: '',
+    structure: '',
+    ctas: '',
+    signaturePatterns: [],
+    avoid: [],
+    customInstructions: '',
+    sourcePostIds: [],
+    sourcePostCount: 0,
+    sourceHash: '',
+    revision: 0,
+    updatedAt: null,
+  };
+}
+
+export function getVoiceProfile(): VoiceProfile {
+  ensureDataDir();
+  const filePath = path.join(DATA_DIR, 'voice-profile.json');
+  if (!fs.existsSync(filePath)) {
+    const profile = createDefaultVoiceProfile();
+    fs.writeFileSync(filePath, JSON.stringify(profile, null, 2));
+    return profile;
+  }
+  const data = fs.readFileSync(filePath, 'utf-8');
+  return { ...createDefaultVoiceProfile(), ...JSON.parse(data) };
+}
+
+export function saveVoiceProfile(profile: VoiceProfile): VoiceProfile {
+  ensureDataDir();
+  const filePath = path.join(DATA_DIR, 'voice-profile.json');
+  fs.writeFileSync(filePath, JSON.stringify(profile, null, 2));
+  return profile;
+}
+
+// Prompt système de Jarvis
+export function getJarvisSystemPrompt(): JarvisSystemPrompt {
+  ensureDataDir();
+  const filePath = path.join(DATA_DIR, 'jarvis-system-prompt.json');
+  if (!fs.existsSync(filePath)) {
+    const prompt: JarvisSystemPrompt = {
+      content: DEFAULT_JARVIS_SYSTEM_PROMPT,
+      updatedAt: null,
+    };
+    fs.writeFileSync(filePath, JSON.stringify(prompt, null, 2));
+    return prompt;
+  }
+  const data = fs.readFileSync(filePath, 'utf-8');
+  const parsed = JSON.parse(data) as Partial<JarvisSystemPrompt>;
+  return {
+    content: typeof parsed.content === 'string' ? parsed.content : '',
+    updatedAt:
+      typeof parsed.updatedAt === 'string' ? parsed.updatedAt : null,
+  };
+}
+
+export function saveJarvisSystemPrompt(content: string): JarvisSystemPrompt {
+  ensureDataDir();
+  const prompt: JarvisSystemPrompt = {
+    content,
+    updatedAt: new Date().toISOString(),
+  };
+  const filePath = path.join(DATA_DIR, 'jarvis-system-prompt.json');
+  fs.writeFileSync(filePath, JSON.stringify(prompt, null, 2));
+  return prompt;
+}
+
 // Conversations
 const CONV_DIR = path.join(DATA_DIR, "conversations");
+
+const CONVERSATION_ID_PATTERN = /^conv_[a-zA-Z0-9_-]{1,80}$/;
+
+export function isValidConversationId(id: string): boolean {
+  return CONVERSATION_ID_PATTERN.test(id);
+}
+
+function getConversationFilePath(id: string): string | null {
+  if (!isValidConversationId(id)) return null;
+  return path.join(CONV_DIR, `${id}.json`);
+}
 
 function ensureConvDir() {
   ensureDataDir();
@@ -112,7 +251,8 @@ export function getConversations(): ConversationSummary[] {
 
 export function getConversation(id: string): Conversation | null {
   ensureConvDir();
-  const filePath = path.join(CONV_DIR, `${id}.json`);
+  const filePath = getConversationFilePath(id);
+  if (!filePath) return null;
   if (!fs.existsSync(filePath)) return null;
   const data = fs.readFileSync(filePath, "utf-8");
   return JSON.parse(data);
@@ -120,14 +260,16 @@ export function getConversation(id: string): Conversation | null {
 
 export function saveConversation(conv: Conversation): Conversation {
   ensureConvDir();
-  const filePath = path.join(CONV_DIR, `${conv.id}.json`);
+  const filePath = getConversationFilePath(conv.id);
+  if (!filePath) throw new Error('Identifiant de conversation invalide');
   fs.writeFileSync(filePath, JSON.stringify(conv, null, 2));
   return conv;
 }
 
 export function deleteConversation(id: string): boolean {
   ensureConvDir();
-  const filePath = path.join(CONV_DIR, `${id}.json`);
+  const filePath = getConversationFilePath(id);
+  if (!filePath) return false;
   if (!fs.existsSync(filePath)) return false;
   fs.unlinkSync(filePath);
   return true;

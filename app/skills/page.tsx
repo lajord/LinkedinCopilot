@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Skill } from "@/lib/types";
+import { JarvisSystemPrompt, Skill } from '@/lib/types';
 import Modal from "@/components/Modal";
 
 export default function SkillsPage() {
@@ -10,6 +10,11 @@ export default function SkillsPage() {
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState<Skill | null>(null);
   const [form, setForm] = useState({ name: "", description: "", prompt: "" });
+  const [systemPrompt, setSystemPrompt] =
+    useState<JarvisSystemPrompt | null>(null);
+  const [roleModalOpen, setRoleModalOpen] = useState(false);
+  const [roleDraft, setRoleDraft] = useState('');
+  const [roleSaving, setRoleSaving] = useState(false);
 
   function loadSkills() {
     fetch("/api/skills")
@@ -20,9 +25,45 @@ export default function SkillsPage() {
       });
   }
 
+  function loadSystemPrompt() {
+    fetch('/api/system-prompt')
+      .then((response) => response.json())
+      .then((data) => setSystemPrompt(data));
+  }
+
   useEffect(() => {
     loadSkills();
+    loadSystemPrompt();
   }, []);
+
+  function openRoleEditor() {
+    setRoleDraft(systemPrompt?.content || '');
+    setRoleModalOpen(true);
+  }
+
+  async function saveRolePrompt() {
+    setRoleSaving(true);
+    const response = await fetch('/api/system-prompt', {
+      method: 'PUT',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ content: roleDraft }),
+    });
+    if (response.ok) {
+      setSystemPrompt(await response.json());
+      setRoleModalOpen(false);
+    }
+    setRoleSaving(false);
+  }
+
+  async function deleteRolePrompt() {
+    if (!confirm('Supprimer le rôle permanent de Jarvis ?')) return;
+    const response = await fetch('/api/system-prompt', {
+      method: 'DELETE',
+    });
+    if (response.ok) {
+      setSystemPrompt(await response.json());
+    }
+  }
 
   function openNew() {
     setEditing(null);
@@ -94,6 +135,53 @@ export default function SkillsPage() {
         </button>
       </div>
 
+      <section className='bg-white rounded-xl border border-slate-200 p-5 mb-6'>
+        <div className='flex flex-wrap items-start justify-between gap-4'>
+          <div className='max-w-2xl'>
+            <div className='flex items-center gap-2'>
+              <h2 className='text-sm font-semibold text-slate-900'>
+                Rôle système de Jarvis
+              </h2>
+              <span
+                className={`text-[11px] rounded-full px-2 py-0.5 ${
+                  systemPrompt?.content
+                    ? 'bg-green-50 text-green-700'
+                    : 'bg-slate-100 text-slate-500'
+                }`}
+              >
+                {systemPrompt?.content ? 'Actif' : 'Désactivé'}
+              </span>
+            </div>
+            <p className='text-xs text-slate-500 mt-1'>
+              Injecté automatiquement dans chaque demande, avant le skill
+              sélectionné.
+            </p>
+            <p className='text-xs text-slate-400 font-mono bg-slate-50 rounded-lg px-3 py-2 mt-3 line-clamp-4 whitespace-pre-line'>
+              {systemPrompt?.content ||
+                'Aucun rôle personnalisé. Jarvis utilise uniquement ses règles techniques de base.'}
+            </p>
+          </div>
+          <div className='flex gap-2'>
+            <button
+              type='button'
+              onClick={openRoleEditor}
+              className='px-4 py-2 border border-slate-300 text-slate-700 rounded-lg text-sm font-medium hover:bg-slate-50'
+            >
+              {systemPrompt?.content ? 'Modifier' : 'Créer le rôle'}
+            </button>
+            {systemPrompt?.content && (
+              <button
+                type='button'
+                onClick={deleteRolePrompt}
+                className='px-4 py-2 border border-red-200 text-red-600 rounded-lg text-sm font-medium hover:bg-red-50'
+              >
+                Supprimer
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
+
       {skills.length === 0 ? (
         <div className="text-center py-16">
           <div className="w-14 h-14 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
@@ -134,6 +222,16 @@ export default function SkillsPage() {
               </div>
               {skill.description && (
                 <p className="text-xs text-slate-500 mb-3">{skill.description}</p>
+              )}
+              {skill.sourceUrl && (
+                <a
+                  href={skill.sourceUrl}
+                  target='_blank'
+                  rel='noopener noreferrer'
+                  className='text-[11px] text-blue-600 hover:underline mb-3'
+                >
+                  Voir la source et la licence
+                </a>
               )}
               <div className="mt-auto">
                 <p className="text-[11px] text-slate-400 font-mono bg-slate-50 rounded-lg px-3 py-2 line-clamp-3">
@@ -194,6 +292,57 @@ export default function SkillsPage() {
               className="px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 transition-colors disabled:opacity-50"
             >
               {editing ? "Enregistrer" : "Creer"}
+            </button>
+          </div>
+        </div>
+      </Modal>
+
+      <Modal
+        open={roleModalOpen}
+        onClose={() => setRoleModalOpen(false)}
+        title='Modifier le rôle système de Jarvis'
+      >
+        <div className='space-y-4'>
+          <div>
+            <div className='flex items-center justify-between gap-3 mb-1'>
+              <label
+                htmlFor='jarvis-system-prompt'
+                className='block text-sm font-medium text-slate-700'
+              >
+                Prompt permanent
+              </label>
+              <span className='text-xs text-slate-400'>
+                {roleDraft.length.toLocaleString('fr-FR')} / 30 000
+              </span>
+            </div>
+            <textarea
+              id='jarvis-system-prompt'
+              value={roleDraft}
+              maxLength={30_000}
+              onChange={(event) => setRoleDraft(event.target.value)}
+              className='w-full min-h-[420px] px-4 py-3 border border-slate-300 rounded-lg text-sm resize-y focus:outline-none focus:ring-2 focus:ring-blue-500'
+              placeholder='Décris ici le rôle permanent de Jarvis...'
+            />
+          </div>
+          <p className='text-xs text-slate-500'>
+            Ce rôle est appliqué à toutes les conversations. Les skills ajoutent
+            ensuite leur processus spécialisé.
+          </p>
+          <div className='flex justify-end gap-3'>
+            <button
+              type='button'
+              onClick={() => setRoleModalOpen(false)}
+              className='px-4 py-2 text-sm text-slate-600 hover:bg-slate-100 rounded-lg'
+            >
+              Annuler
+            </button>
+            <button
+              type='button'
+              onClick={saveRolePrompt}
+              disabled={roleSaving || !roleDraft.trim()}
+              className='px-5 py-2 bg-blue-600 text-white rounded-lg text-sm font-medium hover:bg-blue-700 disabled:opacity-50'
+            >
+              {roleSaving ? 'Enregistrement...' : 'Enregistrer'}
             </button>
           </div>
         </div>

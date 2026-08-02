@@ -236,5 +236,90 @@
     },
     "notes": "",
     "createdAt": "2026-06-13T12:11:04.855Z"
+  },
+  {
+    "id": "625f2cf1-537d-4de9-b28d-72a02ff4f44e",
+    "content": "7 jours de trial. 2 mails ratés. Voilà comment j'ai laissé filer la moitié de mes conversion.\n\nSur mon précédent SaaS, je regardais les inscriptions, le MRR, le churn.\n\nLes metrics classiques pour voir la santé du projet.\n\nMais j’ai largement sous-estimé un truc, les mails produit et sur 7 jours de trial, chaque mail compte.\n\nUn mail peut expliquer ce que l’utilisateur rate, le ramener au bon moment, l’aider à activer le produit ou le pousser vers le premium.\n\nSauf que moi, mes mails n’étaient pas optimisés, mon mail de relance partait trop tard, alors qu’une grosse partie des users avaient déjà décroché bien avant.\n\nIl est clair que j’ai laissé de l’argent sur la table et cette erreur, je ne la referai plus.\n\nEt je vais être direct les outils mail pour SaaS en 2026 sont encore beaucoup trop mal foutus.\n\nTu veux juste envoyer le bon mail au bon moment, mais tu demandes à Claude de lire la doc pour toi, tu dois créer des clés API dans tous les sens, Claude il fait des trucs tu ne sais même pas ce qu'il te cuisine.\n\nLe technique aujourd'hui ne devrait être que un détail, la dernier couche\nLe vrai sujet, c’est quel mail envoyer, à qui, et à quel moment.\n\nEt c'est pour ca que tu as surement besoin de Sparkly aujourd'hui pour tout simplifier et réellement te concentrer sur ce qui compte, le message, le timing et la conversion\n\nSi tu as un SaaS et que tu sens que tes emails te coûtent des conversions, envoie-moi \"Mail\" en DM. Je te montre comment je structurerais tes séquences ",
+    "date": "2026-06-15",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 404,
+      "reach": 194,
+      "likes": 5,
+      "comments": 0,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "",
+    "createdAt": "2026-06-20T06:27:17.780Z"
+  },
+  {
+    "id": "bbbec99a-707f-4b6b-bb36-4002523f7acf",
+    "content": "Customer.io est overkill pour un solo SaaS founder\nTu payes 100$ par mois pour 3 mails d'onboarding et une newsletter. \n\nJ'ai testé l'outil sur un projet, j'ai parlé avec d'autres founders qui l'utilisent et le constat est toujours le même.\n\nT'arrives sur l'outil, t'as une UI qui ressemble a un cockpit d'avion, tu passes 2h a comprendre la logique.\n\nTu finis par setup ton premier workflow, tu envoies un mail de bienvenue, une relance trial, un mail de reactivation.\n\n3 mails.\n\nEt a la fin du mois, tu paies 100 balles.\n\nT'as besoin d'envoyer 5 mails déclenchés par des événements produits, qui partent au bon moment, avec un minimum de visibilité derrière.\n\nC'est tout.\n\nD'un cote t'as Resend, bas niveau, ou tu dois coder ton propre dashboard, gérer tes events et maintenir ta logique.\n\nDe l'autre t'as Customer ou Brevo, taillés pour des équipes marketing avec du budget, ou tu paies pour 90% de features que tu n'utiliseras jamais.\n\nEntre les deux, il y a un trou.\n\nUn outil pour les SaaS founders qui veulent juste :\n\n→ brancher leur produit une fois → declencher des mails a partir d'events reels → voir ce qui part, ce qui s'ouvre, ce qui converti → sans coder un dashboard maison → sans payer 100$/mois pour 3 mails\n\nC'est exactement ce que je construis avec Sparkly.\n\nPS : si t'es founder SaaS et que t'en as marre de choisir entre coder ton propre systeme ou payer une taxe mensuelle, la landing est ici → https://lnkd.in/duTKBtYQ",
+    "date": "2026-06-16",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 228,
+      "reach": 92,
+      "likes": 1,
+      "comments": 0,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "",
+    "createdAt": "2026-06-20T06:28:33.586Z"
+  },
+  {
+    "id": "8ee710b5-a8bb-4d80-8861-e0351977711e",
+    "content": "Sur mon précédent SaaS, j'ai mis 6 mois à comprendre que mes mails me faisaient perdre du revenu chaque jour. \n\nVoici ce que je pensais \"suffisant\" :\n\n→ Envoyer des mails à \"J+3\"\n → Ne jamais regarder les performances\n → Envoyer les mails à n'importe quelle heure\n → Pas prendre en compte le comportement des utilisateurs\n → Envoyer constamment des mails sans valeur\n → Le même mail pour tout le monde\n → Zéro mail transactionnel\n\nDes petites erreurs qui, prises à la légère, peuvent détruire toute une stratégie email sur un SaaS.\n\nEt c'est exactement ce qui se passe chez la majorité des founders aujourd'hui.\nTu construis un produit. Tu ramènes du trafic. Tu signes des inscriptions. Et derrière, les mails sont traités comme une tâche secondaire qu'on finira \"plus tard\".\n\nSauf que pendant ce temps :\n\n→ Tes nouveaux users se barrent sans avoir compris la valeur\n→ Tes trials se terminent dans le silence\n→ Tes paiements échouent sans aucune relance\n→ Tes power users restent en freemium parce que personne ne les pousse au bon moment\n→ Tes inactifs disparaissent sans qu'un seul mail tente de les rattraper\n\nTu vois pas l'hémorragie parce qu'elle est silencieuse.\n\nPas de bug. Pas d'alerte. Juste du MRR qui fuit, jour après jour, sans que tu t'en rendes compte.\n\nEt le pire, c'est que la plupart des founders pensent que c'est \"normal\".\n\nQue la rétention dépend uniquement du produit.\nQue la conversion dépend uniquement de l'onboarding.\nQue les mails, c'est du marketing en plus.\n\nC'est faux.\n\nLes mails dans un SaaS, c'est pas du marketing. C'est de la couche produit.\n\nChaque event dans ton SaaS devrait pouvoir déclencher un mail utile, contextualisé, envoyé au bon moment, à la bonne personne. Pas un mail \"parce que J+3\". Un mail parce que ce que fait l'utilisateur le justifie.\n\nEt tant que t'as pas ça, tu laisses du revenu sur la table chaque semaine.\n\nC'est exactement le problème que je résous avec Sparkly. Si tes mails produit sont encore bricolés ou que tu veux enfin avoir une vraie stratégie email branchée à ton produit, la landing est ici → https://lnkd.in/duTKBtYQ",
+    "date": "2026-06-17",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 220,
+      "reach": 102,
+      "likes": 7,
+      "comments": 3,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "Les likes sont en majorité mes amis donc pas ma cible",
+    "createdAt": "2026-06-20T06:29:24.798Z"
+  },
+  {
+    "id": "75bf36b6-53b3-426c-ba48-7f044f872deb",
+    "content": "La plupart des SaaS founders pensent que leurs mails produit \"marchent\". En vrai ils n'en savent rien. Et ce n'est pas normal.\n\nSur mon précédent SaaS, j'ai passé des mois à envoyer des mails sans avoir la moindre idée de ce qui se passait après le send.\n\nEst-ce que les users les recevaient bien ?\nEst-ce qu'ils partaient pas en double ?\nEst-ce qu'ils faisaient avancer qui que ce soit ?\n\nAucune idée.\n\nJ'ai fini par bricoler un dashboard moche avec de l'IA pour essayer d'y voir un peu plus clair. Et là j'ai compris l'ampleur du truc.\n\nMais le plus dingue c'est pas mon cas. C'est qu'aujourd'hui, c'est la situation de la majorité des SaaS founders.\n\nTu envoies un mail de bienvenue → tu sais pas s'il est ouvert.\nTu envoies une relance trial → tu sais pas si elle convertit.\nTu envoies un mail transactionnel → tu sais pas s'il est délivré.\nTu envoies une séquence d'onboarding → tu sais pas si elle fait avancer qui que ce soit dans ton produit.\n\nTu fais tourner une machine. Tu sais juste pas ce qu'elle produit.\n\nEt c'est pas un détail.\n\nParce que sans visibilité, tu peux pas itérer. Tu peux pas savoir quel mail tuer, quel mail booster, quel mail réécrire. Tu prends toutes tes décisions à l'aveugle, et tu continues à envoyer des séquences qui font peut-être plus de mal que de bien.\n\nDu coup tu te retrouves avec deux options : \n\n→ Soit tu acceptes de naviguer à l'aveugle\n→ Soit tu codes ton propre dashboard et tu maintiens ça toi-même\n\nAucune des deux n'est viable quand tu construis un SaaS.\n\nC'est exactement pour ça que je construis Sparkly.\n\nUn outil pensé pour les SaaS founders, où tu vois ce qui se passe après chaque send, mail par mail, user par user, event par event.\n\nSi t'en as marre d'envoyer des mails sans savoir ce qu'ils produisent, la landing est ici → https://lnkd.in/duTKBtYQ",
+    "date": "2026-06-18",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 115,
+      "reach": 45,
+      "likes": 4,
+      "comments": 0,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "Ici les likes sont juste mon reseaux, ma mere et des amis a moi pas dutout ma cible",
+    "createdAt": "2026-06-20T06:30:20.725Z"
+  },
+  {
+    "id": "7dd97002-67bc-4d16-9a5e-e57255705d2f",
+    "content": "Setup des mails produit propres sur un SaaS = 1 semaine de dev. \nJ'ai décidé que ce serait 10 minutes.\n\nSur mes précédents projets, à chaque fois c'était la même galère.\nTu veux juste setup des trucs simples :\n\n→ un mail quand un user s'inscrit\n → une relance quand un trial démarre sans utiliser la feature clé\n → un mail quand un paiement échoue\n → une séquence quand un user devient inactif\n → un mail quand un freemium devient power user\n\nSur le papier, c'est 30 minutes de boulot.\n\nDans la vraie vie, c'est plusieurs jours.\n\nTu branches Resend ou un truc équivalent. Tu demande a claude de comprendre la doc. Tu setup tes events côté back. Tu écris tes templates. Tu gères les conditions. Tu codes ton cron. Tu testes. Tu te rends compte qu'il te manque de la visibilité. Tu bricoles un dashboard avec l'IA pour voir ce qui part. Tu testes encore. Tu retournes dans la doc.\n\nEt au bout d'une semaine, t'as un truc qui marche à peu près. Que tu vas devoir maintenir toi-même.\n\nLe truc qui me rend dingue, c'est qu'on est en 2026.\n\nL'IA a explosé tout le reste. Les devs sont sous stéroïdes. On build des produits entiers en quelques jours. Et pourtant, setup les emails d'un SaaS, ça reste un chantier.\n\nPas parce que c'est techniquement compliqué.\n\nParce que les outils email ne sont pas pensés pour les SaaS founders.\n\nC'est exactement pour ça que je construis Sparkly.\n\nTu branches ton SaaS. Tu choisis tes events. Tes séquences partent. Tu vois ce qui se passe après le send.\n\nPas une semaine. 10 minutes.\n\nPS : Sparkly ouvre bientôt. Si tu en as marre de perdre une semaine sur tes emails produit à chaque projet, la landing est ici → https://lnkd.in/duTKBtYQ ",
+    "date": "2026-06-19",
+    "format": "text",
+    "category": "Problématiques",
+    "stats": {
+      "impressions": 118,
+      "reach": 71,
+      "likes": 2,
+      "comments": 0,
+      "shares": 0,
+      "clicks": 0
+    },
+    "notes": "like n'est pas ma cible, des amis ",
+    "createdAt": "2026-06-20T06:31:20.899Z"
   }
 ]

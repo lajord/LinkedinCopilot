@@ -22,6 +22,39 @@ export interface Strategy {
   context: string;
 }
 
+export interface ContextDocument {
+  id: string;
+  title: string;
+  content: string;
+  enabled: boolean;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface VoiceProfile {
+  enabled: boolean;
+  summary: string;
+  tone: string;
+  rhythm: string;
+  vocabulary: string;
+  hooks: string;
+  structure: string;
+  ctas: string;
+  signaturePatterns: string[];
+  avoid: string[];
+  customInstructions: string;
+  sourcePostIds: string[];
+  sourcePostCount: number;
+  sourceHash: string;
+  revision: number;
+  updatedAt: string | null;
+}
+
+export interface JarvisSystemPrompt {
+  content: string;
+  updatedAt: string | null;
+}
+
 export interface ToolCall {
   name: string;
   input?: Record<string, unknown>;
@@ -33,9 +66,9 @@ export interface CopilotMessage {
   toolCalls?: ToolCall[];
 }
 
-// Backend utilise pour repondre : l'API Anthropic (facturee au token) ou
-// l'abonnement Claude via le Claude Agent SDK (passe par Claude Code).
-export type AiProvider = "api" | "claude-code";
+// Backend utilise pour repondre : un abonnement local via CLI ou l'API
+// Anthropic facturee au token.
+export type AiProvider = "codex" | "claude-code" | "api";
 
 export interface Conversation {
   id: string;
@@ -62,5 +95,7 @@ export interface Skill {
   name: string;
   description: string;
   prompt: string;
+  sourceUrl?: string;
+  attribution?: string;
   createdAt: string;
 }

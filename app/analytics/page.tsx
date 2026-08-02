@@ -3,6 +3,48 @@
 import { useEffect, useState } from "react";
 import { Post } from "@/lib/types";
 
+function BarChart({
+  data,
+  maxValue,
+  color,
+  suffix,
+}: {
+  data: { label: string; value: number }[];
+  maxValue: number;
+  color: string;
+  suffix?: string;
+}) {
+  return (
+    <div className='space-y-2'>
+      {data.map((item) => (
+        <div key={item.label} className='flex items-center gap-3'>
+          <span className='text-xs text-slate-500 w-28 text-right truncate'>
+            {item.label}
+          </span>
+          <div className='flex-1 h-6 bg-slate-100 rounded-full overflow-hidden'>
+            <div
+              className={`h-full ${color} rounded-full transition-all`}
+              style={{
+                width: `${maxValue > 0 ? (item.value / maxValue) * 100 : 0}%`,
+                minWidth: item.value > 0 ? '4px' : '0',
+              }}
+            />
+          </div>
+          <span className='text-xs font-medium text-slate-700 w-16'>
+            {item.value.toLocaleString()}
+            {suffix || ''}
+          </span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function engRate(likes: number, comments: number, impressions: number): string {
+  if (impressions === 0) return '0';
+  return (((likes + comments) / impressions) * 100).toFixed(2);
+}
+
 export default function AnalyticsPage() {
   const [posts, setPosts] = useState<Post[]>([]);
   const [loading, setLoading] = useState(true);
@@ -27,9 +69,14 @@ export default function AnalyticsPage() {
   if (posts.length === 0) {
     return (
       <div>
-        <h1 className="text-2xl font-bold text-slate-900 mb-2">Analytics</h1>
-        <div className="bg-white rounded-xl border border-slate-200 p-12 text-center mt-6">
-          <p className="text-slate-500">
+        <div className='mb-8'>
+          <h1 className='text-2xl font-bold text-slate-900'>Analytics</h1>
+          <p className='text-slate-500 mt-1'>
+            Performances de tes publications LinkedIn
+          </p>
+        </div>
+        <div className='bg-white rounded-xl border border-slate-200 p-12 text-center'>
+          <p className='text-slate-500'>
             Ajoute des posts pour voir tes analytics.
           </p>
         </div>
@@ -118,53 +165,12 @@ export default function AnalyticsPage() {
     video: "Vidéo",
   };
 
-  function BarChart({
-    data,
-    maxValue,
-    color,
-    suffix,
-  }: {
-    data: { label: string; value: number }[];
-    maxValue: number;
-    color: string;
-    suffix?: string;
-  }) {
-    return (
-      <div className="space-y-2">
-        {data.map((item) => (
-          <div key={item.label} className="flex items-center gap-3">
-            <span className="text-xs text-slate-500 w-28 text-right truncate">
-              {item.label}
-            </span>
-            <div className="flex-1 h-6 bg-slate-100 rounded-full overflow-hidden">
-              <div
-                className={`h-full ${color} rounded-full transition-all`}
-                style={{
-                  width: `${maxValue > 0 ? (item.value / maxValue) * 100 : 0}%`,
-                  minWidth: item.value > 0 ? "4px" : "0",
-                }}
-              />
-            </div>
-            <span className="text-xs font-medium text-slate-700 w-16">
-              {item.value.toLocaleString()}{suffix || ""}
-            </span>
-          </div>
-        ))}
-      </div>
-    );
-  }
-
-  function engRate(likes: number, comments: number, impressions: number): string {
-    if (impressions === 0) return "0";
-    return ((likes + comments) / impressions * 100).toFixed(2);
-  }
-
   return (
     <div>
       <div className="mb-8">
         <h1 className="text-2xl font-bold text-slate-900">Analytics</h1>
         <p className="text-slate-500 mt-1">
-          Analyse de ta performance LinkedIn
+          Performances de tes publications LinkedIn
         </p>
       </div>
 
@@ -247,7 +253,7 @@ export default function AnalyticsPage() {
                   : 0
               )
             )}
-            color="bg-green-500"
+            color="bg-blue-400"
             suffix="%"
           />
         </div>
@@ -267,7 +273,7 @@ export default function AnalyticsPage() {
                 s.count > 0 ? Math.round(s.impressions / s.count) : 0
               )
             )}
-            color="bg-purple-500"
+            color="bg-blue-600"
           />
         </div>
 

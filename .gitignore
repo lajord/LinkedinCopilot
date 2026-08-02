@@ -2,4 +2,7 @@ node_modules/
 .next/
 .env.local
 .env
-
+data/documents.json
+data/voice-profile.json
+data/jarvis-system-prompt.json
+data/conversations/*.json

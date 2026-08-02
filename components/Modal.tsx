@@ -30,12 +30,12 @@ export default function Modal({ open, onClose, title, children }: ModalProps) {
   return (
     <div
       ref={overlayRef}
-      className="fixed inset-0 z-50 flex items-start justify-center bg-black/40 pt-16 px-4 overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-black/35 backdrop-blur-sm pt-16 px-4 overflow-y-auto"
       onClick={(e) => {
         if (e.target === overlayRef.current) onClose();
       }}
     >
-      <div className="bg-white rounded-xl shadow-xl w-full max-w-2xl mb-16">
+      <div className="bg-white border border-slate-200 rounded-2xl shadow-2xl shadow-slate-900/15 w-full max-w-2xl mb-16">
         <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200">
           <h2 className="text-lg font-semibold text-slate-900">{title}</h2>
           <button
